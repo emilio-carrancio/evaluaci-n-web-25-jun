@@ -1,48 +1,36 @@
 const express = require('express');
-const mysql = require('mysql2');
-const cors = require('cors');
+const mysql = require('mysql2'); 
 const path = require('path');
-
 const app = express();
 
-// Middlewares
-app.use(cors());
 app.use(express.json());
-
-// Servir los archivos de la carpeta 'public'
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Configuración de conexión a la base de datos de Laragon
+
 const db = mysql.createConnection({
     host: 'localhost',
-    user: 'root',      // Usuario por defecto en Laragon
-    password: '',      // Déjalo vacío si no pusiste contraseña
-    database: 'zona_gamer' // El nombre de la base de datos que creaste
+    user: 'root',      
+    password: '',      
+    database: 'zona_gamer' 
 });
 
 db.connect((err) => {
-    if (err) {
-        console.error('Error conectando a la base de datos:', err);
-        return;
-    }
-    console.log('Conectado a la base de datos MySQL');
+    if (err) console.error('Error al conectar DB:', err);
+    else console.log('Conectado a la base de datos.');
 });
 
-// Endpoint para guardar los datos del formulario
+
 app.post('/api/juegos', (req, res) => {
     const { titulo, genero, horas, email } = req.body;
-    const sql = "INSERT INTO juegos (titulo, genero, horas, email) VALUES (?,?,?,?)";
+    const sql = 'INSERT INTO juegos (titulo, genero, horas, email) VALUES (?, ?, ?, ?)';
     
     db.query(sql, [titulo, genero, horas, email], (err, result) => {
         if (err) {
             console.error(err);
-            return res.status(500).json({ error: "Error al guardar en la base de datos" });
+            return res.status(500).send('Error al guardar');
         }
-        res.status(201).json({ message: "Juego guardado correctamente" });
+        res.status(200).send('Juego guardado en la base de datos');
     });
 });
 
-// Iniciar el servidor
-app.listen(3000, () => {
-    console.log('Servidor corriendo en http://localhost:3000');
-});
+app.listen(3000, () => console.log('Servidor en http://localhost:3000'));

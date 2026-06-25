@@ -2,33 +2,26 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zona Gamer - Registro</title>
+    <title>Zona Gamer</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="main-container">
-        <h1 class="header-title">Zona Gamer</h1>
+    <header class="main-header">
+        <div class="logo">GAMER-HUB</div>
+        <div class="brand">ZONA GAMER</div>
+    </header>
 
-        <div class="content-panels">
-            <div class="panel data-input-panel">
-                <h2 class="panel-title">Tus Datos</h2>
-                <form id="gameForm">
-                    <input type="text" id="titulo" placeholder="Título del Juego" required>
-                    <input type="text" id="genero" placeholder="Género" required>
-                    <input type="number" id="horas" placeholder="Horas Jugadas" required>
-                    <input type="email" id="email" placeholder="Email" required>
-                    <button type="submit" class="save-button">Guardar Juego</button>
-                </form>
-            </div>
+    <form id="gameForm">
+        <input type="text" id="titulo" placeholder="Título del juego" required>
+        <input type="text" id="genero" placeholder="Género" required>
+        <input type="number" id="horas" placeholder="Horas jugadas" required>
+        <input type="email" id="email" placeholder="Tu correo" required>
+        <button type="submit">Guardar Juego</button>
+    </form>
 
-            <div class="panel data-display-panel">
-                <h2 class="panel-title">Datos Guardados</h2>
-                <div id="savedGamesList"></div>
-            </div>
+    <div id="contenedor-juegos">
         </div>
-    </div>
 
     <script src="js/script.js"></script>
 </body>
